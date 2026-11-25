@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace tool_mucatalog\muform\cohortpicker;
+namespace tool_mucatalog\picker\cohort;
 
 use core\context;
 
@@ -27,7 +27,7 @@ use core\context;
  * @copyright   2026 Petr Skoda
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-final class collection_cohortvisible extends \tool_mulib\muform\cohortpicker\base {
+final class collection_cohortvisible extends \tool_mulib\picker\cohort\base {
     /** @var context collection context */
     private context $context;
 

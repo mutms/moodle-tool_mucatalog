@@ -20,7 +20,7 @@
 namespace tool_mucatalog\local\form;
 
 use tool_mucatalog\local\util;
-use tool_mucatalog\muform\cohortpicker\section_cohortvisible;
+use tool_mucatalog\picker\cohort\section_cohortvisible;
 use tool_mulib\local\mulib;
 use tool_mulib\muform\element\cohortpickermany;
 use tool_mulib\muform\element\buttons;

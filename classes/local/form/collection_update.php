@@ -19,7 +19,7 @@
 
 namespace tool_mucatalog\local\form;
 
-use tool_mucatalog\muform\cohortpicker\collection_cohortvisible;
+use tool_mucatalog\picker\cohort\collection_cohortvisible;
 use tool_mulib\local\mulib;
 use tool_mulib\muform\element\cohortpickermany;
 use tool_mulib\muform\element\buttons;
