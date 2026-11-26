@@ -120,6 +120,7 @@ final class sections_test extends \advanced_testcase {
         $this->assertSame(['update', 'activate', 'delete'], $this->get_actions($rows[1], 'section:actions'));
         $this->assertSame(['Beta'], $this->get_names($syscontext->id, 'section:name', new request(['section:status' => ['values' => [(string)util::STATUS_DRAFT]]])));
         $this->assertSame('Active', $rows[0]['cells']['section:status']);
+        $this->assertSame([false, true, false], array_column($rows, 'muted'));
 
         $viewer = $this->getDataGenerator()->create_user();
         $roleid = $this->getDataGenerator()->create_role();

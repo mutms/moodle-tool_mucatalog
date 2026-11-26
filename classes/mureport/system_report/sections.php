@@ -20,6 +20,8 @@ namespace tool_mucatalog\mureport\system_report;
 
 use tool_mureport\mureport\system_report;
 use tool_mucatalog\mureport\entity\section;
+use tool_mucatalog\local\util;
+use tool_mulib\local\sql;
 use core\exception\invalid_parameter_exception;
 use core\lang_string;
 
@@ -63,6 +65,7 @@ final class sections extends system_report {
     #[\Override]
     protected function define(): void {
         $this->set_main_entity(new section('section'));
+        $this->set_row_muted(new sql('section.status <> :mutedstatus', ['mutedstatus' => util::STATUS_ACTIVE]), ['section']);
         $this->add_capability_restriction('section', 'tool/mucatalog:view');
 
         $this->set_default_columns([

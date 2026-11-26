@@ -107,6 +107,7 @@ final class collection_items_test extends \advanced_testcase {
     }
 
     public function test_rows(): void {
+        global $DB;
         [$collectionid, $items] = $this->create_data();
 
         $this->setAdminUser();
@@ -116,6 +117,9 @@ final class collection_items_test extends \advanced_testcase {
         $this->assertStringContainsString('Section 1', $rows[0]['cells']['section:name']);
         $this->assertSame('Active', $rows[0]['cells']['section:status']);
         $this->assertSame(['remove'], $this->get_actions($rows[0], 'item:actions'));
+        $this->assertSame([false, false], array_column($rows, 'muted'));
+        $DB->set_field('tool_mucatalog_section', 'status', util::STATUS_ARCHIVED, ['name' => 'Section 2']);
+        $this->assertSame([false, true], array_column($this->get_rows($collectionid), 'muted'));
         $url = $rows[0]['actions']['item:actions'][0]['url'];
         $this->assertStringContainsString('collectionid=' . $collectionid, $url);
         $this->assertStringContainsString('itemid=' . $items[0]->id, $url);

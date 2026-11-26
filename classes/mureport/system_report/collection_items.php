@@ -24,6 +24,7 @@ use tool_mureport\mureport\row;
 use tool_mureport\mureport\system_report;
 use tool_mucatalog\mureport\entity\item;
 use tool_mucatalog\mureport\entity\section;
+use tool_mucatalog\local\util;
 use tool_mulib\local\sql;
 use core\exception\invalid_parameter_exception;
 use core\lang_string;
@@ -71,6 +72,10 @@ final class collection_items extends system_report {
     protected function define(): void {
         $this->set_main_entity(new item('item'));
         $this->add_entity(new section('section'), new join('item', 'section.id = item.sectionid', inner: true));
+        $this->set_row_muted(new sql(
+            'item.status <> :mutedstatus1 OR section.status <> :mutedstatus2',
+            ['mutedstatus1' => util::STATUS_ACTIVE, 'mutedstatus2' => util::STATUS_ACTIVE]
+        ), ['item', 'section']);
 
         $this->set_default_columns([
             'item:name',

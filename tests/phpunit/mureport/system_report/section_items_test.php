@@ -118,6 +118,7 @@ final class section_items_test extends \advanced_testcase {
         $this->assertSame('Course', $rows[0]['cells']['item:type']);
         $this->assertStringContainsString('/course/view.php?id=' . $items[0]->referenceid, $rows[0]['cells']['item:reference']);
         $this->assertSame('Active', $rows[0]['cells']['item:status']);
+        $this->assertSame([false, true], array_column($rows, 'muted'));
         $this->assertSame('', $rows[0]['cells']['item:hiddenbefore']);
         $this->assertNotSame('', $rows[1]['cells']['item:hiddenbefore']);
         $this->assertSame(['update', 'move', 'archive', 'delete'], $this->get_actions($rows[0], 'item:actions'));
