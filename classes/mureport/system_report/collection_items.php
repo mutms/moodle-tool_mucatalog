@@ -119,7 +119,7 @@ final class collection_items extends system_report {
     protected function define_columns(string $selector): array {
         $columns = parent::define_columns($selector);
         if ($selector === 'item:actions') {
-            $column = $columns['item:actions']->remove_actions(['update', 'move', 'activate', 'archive', 'restore', 'delete']);
+            $column = $columns['item:actions']->remove_all_actions();
             $column->add_action(new action('remove', new lang_string('collection_item_remove', 'tool_mucatalog'), 'i/delete'))
                 ->set_available(function (stdClass $fields, row $row): bool {
                     $context = $row->get_report_context();
