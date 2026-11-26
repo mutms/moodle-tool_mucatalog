@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
+// phpcs:disable moodle.Files.RequireLogin.Missing
 // phpcs:disable moodle.Files.LineLength.TooLong
 // phpcs:disable moodle.Commenting.InlineComment.TypeHintingMatch
 
@@ -37,32 +38,18 @@ require('../../../../config.php');
 
 $id = required_param('id', PARAM_INT);
 
-$section = $DB->get_record('tool_mucatalog_section', ['id' => $id], '*', MUST_EXIST);
-$context = context::instance_by_id($section->contextid);
-
-require_login();
-require_capability('tool/mucatalog:view', $context);
+$report = \tool_mucatalog\mureport\system_report\section_items::make_instance($id);
+$report->require_access();
+$section = $report->get_constraint_record('tool_mucatalog_section', 'sectionid');
+$context = $report->get_context();
 
 $currenturl = new url('/admin/tool/mucatalog/management/section_items.php', ['id' => $section->id]);
 
 management::setup_section_page($currenturl, $context, $section, 'section_items');
+$report->init_page($currenturl);
 
 echo $OUTPUT->header();
 
-$report = \core_reportbuilder\system_report_factory::create(
-    \tool_mucatalog\reportbuilder\local\systemreports\section_items::class,
-    $context,
-    '',
-    '',
-    0,
-    ['sectionid' => $section->id]
-);
-echo $OUTPUT->render(new \tool_mulib\output\report_filter_bar($report, pinned: [
-    'item:name' => null,
-    'item:type' => null,
-    'item:status' => null,
-]));
-echo $report->output();
-echo $OUTPUT->render(new \tool_mulib\output\report_pager($report));
+echo $OUTPUT->render(new \tool_mureport\output\report_full($report));
 
 echo $OUTPUT->footer();

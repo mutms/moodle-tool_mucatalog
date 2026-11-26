@@ -67,7 +67,7 @@ if ($form->is_cancelled()) {
 
 if ($data = $form->get_data()) {
     $itemclass::restore($item->id);
-    $handler->submitted($returnurl);
+    $handler->submitted($returnurl, ['changed' => 'rows']);
 }
 
 $handler->render($form);

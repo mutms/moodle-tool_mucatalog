@@ -42,7 +42,7 @@ Feature: Behat tool_mucatalog generator usage
       | Category     | CAT3      | Other section 4 | 1            | 0           | CH1, CH2      | active   | 99                |
     And I log in as "viewer1"
     And I am on the "tool_mucatalog > All sections management" page
-    Then the following should exist in the "reportbuilder-table" table:
+    Then the following should exist in the mureport:
       | Section name       | Items | Management category | Front page priority | Visible to guests | Visible to all users | Visible to cohorts  | Section status |
       | Nice section 1     | 0     | System              |                     | No                | Yes                  |                     | Active         |
       | Other section 2    | 0     | System              |                     | No                | No                   |                     | Draft          |
@@ -97,7 +97,7 @@ Feature: Behat tool_mucatalog generator usage
       | Category     | CAT3      | Other collection 4 | 1            | 0           | CH1, CH2      | 88                |
     And I log in as "viewer1"
     And I am on the "tool_mucatalog > All collections management" page
-    Then the following should exist in the "reportbuilder-table" table:
+    Then the following should exist in the mureport:
       | Collection name       | Items | Management category | Front page priority | Visible to guests | Visible to all users | Visible to cohorts  |
       | Nice collection 1     | 0     | System              |                     | No                | Yes                  |                     |
       | Other collection 2    | 0     | System              |                     | No                | No                   |                     |
@@ -124,7 +124,7 @@ Feature: Behat tool_mucatalog generator usage
     And I log in as "viewer1"
     And I am on the "Some collection 1" "tool_mucatalog > Collection" page
     And I click on "Items" "link" in the ".secondary-navigation" "css_element"
-    Then the following should exist in the "reportbuilder-table" table:
+    Then the following should exist in the mureport:
       | Item name | Item type | Item status | Section name   | Section status |
       | Course 1  | Course    | Active      | Nice section 1 | Active         |
       | Course 2  | Course    | Active      | Nice section 1 | Active         |

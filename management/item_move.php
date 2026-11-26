@@ -67,7 +67,7 @@ if ($form->is_cancelled()) {
 
 if ($data = $form->get_data()) {
     $itemclass::move($item->id, (int)$data->sectionid);
-    $handler->submitted($returnurl);
+    $handler->submitted($returnurl, ['changed' => 'rows']);
 }
 
 $handler->render($form);

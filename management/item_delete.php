@@ -68,7 +68,7 @@ if ($form->is_cancelled()) {
 if ($data = $form->get_data()) {
     $itemclass::delete($item->id);
     $returnurl = new url('/admin/tool/mucatalog/management/section_items.php', ['id' => $section->id]);
-    $handler->submitted($returnurl);
+    $handler->submitted($returnurl, ['changed' => 'rows']);
 }
 
 $handler->render($form);

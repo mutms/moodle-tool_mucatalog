@@ -44,5 +44,21 @@ function xmldb_tool_mucatalog_upgrade($oldversion): bool {
         upgrade_plugin_savepoint(true, 2026100553, 'tool', 'mucatalog');
     }
 
+    if ($oldversion < 2026112653) {
+        $classes = [
+            'tool_mucatalog\\reportbuilder\\local\\systemreports\\collections',
+            'tool_mucatalog\\reportbuilder\\local\\systemreports\\collection_items',
+            'tool_mucatalog\\reportbuilder\\local\\systemreports\\sections',
+            'tool_mucatalog\\reportbuilder\\local\\systemreports\\section_items',
+        ];
+        foreach ($classes as $classname) {
+            foreach (\core_reportbuilder\local\models\report::get_records(['source' => $classname]) as $report) {
+                $report->delete();
+            }
+        }
+
+        upgrade_plugin_savepoint(true, 2026112653, 'tool', 'mucatalog');
+    }
+
     return true;
 }

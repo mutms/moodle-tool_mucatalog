@@ -99,7 +99,7 @@ Feature: Multi-tenancy use cases for Universal catalogue
       | Section name      | New tenant section |
       | Short description | Just for tenant 1  |
     And I click on "Add section" "button" in the "dialog[open]" "css_element"
-    Then the following should exist in the "reportbuilder-table" table:
+    Then the following should exist in the mureport:
       | Section name       | Items | Management category | Visible to all users | Section status |
       | New tenant section | 0     | Tenant cat 1        | Yes                  | Active         |
       | Tenant section 1   | 1     | Tenant cat 1        | Yes                  | Active         |
@@ -113,7 +113,7 @@ Feature: Multi-tenancy use cases for Universal catalogue
     And I set the following muform fields in the "dialog[open]" "css_element":
       | Courses | Tenant course 3 |
     And I click on "Add items" "button" in the "dialog[open]" "css_element"
-    Then the following should exist in the "reportbuilder-table" table:
+    Then the following should exist in the mureport:
       | Item name       | Item type | Item status |
       | Tenant course 3 | Course    | Active      |
 

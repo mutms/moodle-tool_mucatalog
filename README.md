@@ -24,6 +24,7 @@ compatibility with MuTMS multi-tenancy — each tenant may have their own catalo
 Required plugins:
 
 * [Additional tools library plugin](https://github.com/mutms/moodle-tool_mulib)
+* [Advanced report builder plugin](https://github.com/mutms/moodle-tool_mureport)
 * [Programs plugin](https://github.com/mutms/moodle-tool_muprog) *(if using programs)*
 * [Certifications plugin](https://github.com/mutms/moodle-tool_mucertify) *(if using certifications)*
 

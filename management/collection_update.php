@@ -67,7 +67,7 @@ if ($form->is_cancelled()) {
 if ($data = $form->get_data()) {
     $data->id = $collection->id;
     collection::update($data);
-    $handler->submitted($returnurl);
+    $handler->submitted($returnurl, ['changed' => 'rows']);
 }
 
 $handler->render($form);

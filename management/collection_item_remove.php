@@ -65,7 +65,7 @@ if ($form->is_cancelled()) {
 
 if ($data = $form->get_data()) {
     collection::remove_item($collection->id, $item->id);
-    $handler->submitted($returnurl);
+    $handler->submitted($returnurl, ['changed' => 'rows']);
 }
 
 $handler->render($form);
