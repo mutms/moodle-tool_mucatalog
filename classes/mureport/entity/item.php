@@ -70,13 +70,14 @@ class item extends entity {
 
     #[\Override]
     public function get_column_names(): array {
-        return ['name', 'type', 'reference', 'status', 'hiddenbefore', 'hiddenafter', 'timecreated', 'actions'];
+        return ['name', 'id', 'type', 'reference', 'status', 'hiddenbefore', 'hiddenafter', 'timecreated', 'actions'];
     }
 
     #[\Override]
     protected function define_columns(string $selector): array {
         $alias = $this->alias;
         $column = match ($selector) {
+            'id' => $this->create_id_column(),
             'name' => $this->define_name_column(),
             'type' => $this->create_column('type', new lang_string('item_type', 'tool_mucatalog'), column::TYPE_ENUMERATION)
                 ->add_field('type', "$alias.type")
@@ -109,13 +110,14 @@ class item extends entity {
 
     #[\Override]
     public function get_filter_names(): array {
-        return ['name', 'type', 'status', 'hiddenbefore', 'hiddenafter', 'timecreated'];
+        return ['name', 'id', 'type', 'status', 'hiddenbefore', 'hiddenafter', 'timecreated'];
     }
 
     #[\Override]
     protected function define_filters(string $selector): array {
         $alias = $this->alias;
         $filter = match ($selector) {
+            'id' => $this->create_id_filter(),
             'name' => new filter\text($alias, 'name', new lang_string('item_name', 'tool_mucatalog'), "$alias.name"),
             'type' => (new filter\checkboxes($alias, 'type', new lang_string('item_type', 'tool_mucatalog'), "$alias.type"))
                 ->set_options(fn(): array => \tool_mucatalog\local\item::get_type_names()),

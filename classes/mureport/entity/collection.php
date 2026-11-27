@@ -63,7 +63,7 @@ class collection extends entity {
     #[\Override]
     public function get_column_names(): array {
         return [
-            'name', 'category', 'itemcount', 'frontpageshow', 'frontpagepriority', 'guestvisible', 'uservisible',
+            'name', 'id', 'category', 'itemcount', 'frontpageshow', 'frontpagepriority', 'guestvisible', 'uservisible',
             'cohortvisible', 'hiddenfromtenants', 'timecreated', 'actions',
         ];
     }
@@ -72,6 +72,7 @@ class collection extends entity {
     protected function define_columns(string $selector): array {
         $alias = $this->alias;
         $column = match ($selector) {
+            'id' => $this->create_id_column(),
             'name' => $this->define_name_column(),
             'category' => $this->define_category_column(),
             'itemcount' => $this->define_itemcount_column(),
@@ -120,13 +121,14 @@ class collection extends entity {
 
     #[\Override]
     public function get_filter_names(): array {
-        return ['name', 'category', 'frontpageshow', 'guestvisible', 'uservisible', 'hiddenfromtenants', 'timecreated'];
+        return ['name', 'id', 'category', 'frontpageshow', 'guestvisible', 'uservisible', 'hiddenfromtenants', 'timecreated'];
     }
 
     #[\Override]
     protected function define_filters(string $selector): array {
         $alias = $this->alias;
         $filter = match ($selector) {
+            'id' => $this->create_id_filter(),
             'name' => new filter\text($alias, 'name', new lang_string('collection_name', 'tool_mucatalog'), "$alias.name"),
             'category' => (new filter\picker(
                 $alias,

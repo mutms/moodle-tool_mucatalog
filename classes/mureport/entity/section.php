@@ -64,7 +64,7 @@ class section extends entity {
     #[\Override]
     public function get_column_names(): array {
         return [
-            'name', 'status', 'category', 'itemcount', 'frontpageshow', 'frontpagepriority', 'guestvisible', 'uservisible',
+            'name', 'id', 'status', 'category', 'itemcount', 'frontpageshow', 'frontpagepriority', 'guestvisible', 'uservisible',
             'cohortvisible', 'hiddenfromtenants', 'timecreated', 'actions',
         ];
     }
@@ -73,6 +73,7 @@ class section extends entity {
     protected function define_columns(string $selector): array {
         $alias = $this->alias;
         $column = match ($selector) {
+            'id' => $this->create_id_column(),
             'name' => $this->define_name_column(),
             'status' => $this->create_column(
                 'status',
@@ -129,13 +130,16 @@ class section extends entity {
 
     #[\Override]
     public function get_filter_names(): array {
-        return ['name', 'status', 'category', 'frontpageshow', 'guestvisible', 'uservisible', 'hiddenfromtenants', 'timecreated'];
+        return [
+            'name', 'id', 'status', 'category', 'frontpageshow', 'guestvisible', 'uservisible', 'hiddenfromtenants', 'timecreated',
+        ];
     }
 
     #[\Override]
     protected function define_filters(string $selector): array {
         $alias = $this->alias;
         $filter = match ($selector) {
+            'id' => $this->create_id_filter(),
             'name' => new filter\text($alias, 'name', new lang_string('section_name', 'tool_mucatalog'), "$alias.name"),
             'status' => (new filter\checkboxes(
                 $alias,

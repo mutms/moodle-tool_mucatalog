@@ -79,6 +79,7 @@ final class collections extends system_report {
         ]);
         $this->set_default_filters([
             'collection:name' => ['multisearch' => true],
+            'collection:id' => ['multisearch' => true],
             'collection:category',
             'collection:frontpageshow',
             'collection:guestvisible',

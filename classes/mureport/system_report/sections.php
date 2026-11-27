@@ -83,6 +83,7 @@ final class sections extends system_report {
         ]);
         $this->set_default_filters([
             'section:name' => ['multisearch' => true],
+            'section:id' => ['multisearch' => true],
             'section:category',
             'section:status',
             'section:frontpageshow',
