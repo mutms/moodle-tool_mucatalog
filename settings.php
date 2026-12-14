@@ -40,10 +40,10 @@ $ADMIN->add('tool_mucatalog', $settings);
 
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_configcheckbox(
-        'tool_mucatalog/addmenu',
-        new lang_string('setting_addmenu', 'tool_mucatalog'),
-        new lang_string('setting_addmenu_desc', 'tool_mucatalog'),
-        1
+        'tool_mucatalog/addprimarymenu',
+        new lang_string('addprimarymenu', 'tool_mucatalog'),
+        new lang_string('addprimarymenu_desc', 'tool_mucatalog'),
+        0
     ));
 }
 

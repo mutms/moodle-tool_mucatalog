@@ -24,6 +24,8 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['addprimarymenu'] = 'Add Catalogue menu';
+$string['addprimarymenu_desc'] = 'When enabled, after creation of first active section "Catalogue" item will be added to the main menu for users that have browsing capability.';
 $string['audience'] = 'Visible to';
 $string['audience_allusers'] = 'All users';
 $string['audience_guests'] = 'Guests';
@@ -118,8 +120,6 @@ $string['section_update'] = 'Update section';
 $string['sectionitems'] = 'Section items';
 $string['sections'] = 'Sections';
 $string['sectionsearch'] = 'Search sections';
-$string['setting_addmenu'] = 'Add Catalogue menu';
-$string['setting_addmenu_desc'] = 'When enabled, after creation of first active section "Catalogue" item will be added to the main menu for users that have browsing capability.';
 $string['settings'] = 'Catalogue settings';
 $string['shortdescription'] = 'Short description';
 $string['status_active'] = 'Active';

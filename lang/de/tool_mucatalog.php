@@ -28,6 +28,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['addprimarymenu'] = 'Menüeintrag „Katalog“ hinzufügen';
+$string['addprimarymenu_desc'] = 'Wenn aktiviert, wird nach dem Anlegen des ersten aktiven Abschnitts der Eintrag „Katalog“ zum Hauptmenü hinzugefügt, für Nutzer/innen mit der Fähigkeit zum Durchsuchen.';
 $string['audience'] = 'Sichtbar für';
 $string['audience_allusers'] = 'Alle Nutzer/innen';
 $string['audience_guests'] = 'Gäste';
@@ -122,8 +124,6 @@ $string['section_update'] = 'Abschnitt bearbeiten';
 $string['sectionitems'] = 'Elemente des Abschnitts';
 $string['sections'] = 'Abschnitte';
 $string['sectionsearch'] = 'Abschnitte suchen';
-$string['setting_addmenu'] = 'Menüeintrag „Katalog“ hinzufügen';
-$string['setting_addmenu_desc'] = 'Wenn aktiviert, wird nach dem Anlegen des ersten aktiven Abschnitts der Eintrag „Katalog“ zum Hauptmenü hinzugefügt, für Nutzer/innen mit der Fähigkeit zum Durchsuchen.';
 $string['settings'] = 'Katalogeinstellungen';
 $string['shortdescription'] = 'Kurzbeschreibung';
 $string['status_active'] = 'Aktiv';

@@ -24,6 +24,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['addprimarymenu'] = 'Přidat nabídku Katalog';
+$string['addprimarymenu_desc'] = 'Když je zapnuto, přidá se po vytvoření první aktivní sekce do hlavní nabídky položka „Katalog“ pro uživatele, kteří mají pravomoc procházet katalog.';
 $string['audience'] = 'Viditelné pro';
 $string['audience_allusers'] = 'Všichni uživatelé';
 $string['audience_guests'] = 'Hosté';
@@ -118,8 +120,6 @@ $string['section_update'] = 'Upravit sekci';
 $string['sectionitems'] = 'Položky sekce';
 $string['sections'] = 'Sekce';
 $string['sectionsearch'] = 'Hledat sekce';
-$string['setting_addmenu'] = 'Přidat nabídku Katalog';
-$string['setting_addmenu_desc'] = 'Když je zapnuto, přidá se po vytvoření první aktivní sekce do hlavní nabídky položka „Katalog“ pro uživatele, kteří mají pravomoc procházet katalog.';
 $string['settings'] = 'Nastavení katalogu';
 $string['shortdescription'] = 'Krátký popis';
 $string['status_active'] = 'Aktivní';

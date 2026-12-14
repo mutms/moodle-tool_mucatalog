@@ -51,6 +51,8 @@ Feature: tool_mucatalog navigation behat steps test
       | Some collection 1 | Course 1 |
     And the following config values are set as admin:
       | enablemyhome    | 1 |
+    And the following config values are set as admin:
+      | addprimarymenu | 1 | tool_mucatalog |
 
   Scenario: System viewer navigates to All sections management via behat step
     Given I log in as "viewer1"

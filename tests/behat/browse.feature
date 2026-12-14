@@ -54,6 +54,8 @@ Feature: Browsing of Universal catalogue
     And the following config values are set as admin:
       | forcelogin    | 0 |
       | enablemyhome  | 1 |
+    And the following config values are set as admin:
+      | addprimarymenu | 1 | tool_mucatalog |
 
   Scenario: Nobody can see Catalog menu if Universal catalogue not used
     When I am on homepage

@@ -43,8 +43,8 @@ final class core {
             return;
         }
 
-        $addmenu = get_config('tool_mucatalog', 'addmenu');
-        if (!$addmenu) {
+        $addprimarymenu = get_config('tool_mucatalog', 'addprimarymenu');
+        if (!$addprimarymenu) {
             return;
         }
 

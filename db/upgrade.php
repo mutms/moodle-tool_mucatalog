@@ -60,5 +60,12 @@ function xmldb_tool_mucatalog_upgrade($oldversion): bool {
         upgrade_plugin_savepoint(true, 2026112653, 'tool', 'mucatalog');
     }
 
+    if ($oldversion < 2026121553) {
+        // Setting 'addmenu' was renamed to 'addprimarymenu', primary menu is not added by default.
+        unset_config('addmenu', 'tool_mucatalog');
+
+        upgrade_plugin_savepoint(true, 2026121553, 'tool', 'mucatalog');
+    }
+
     return true;
 }

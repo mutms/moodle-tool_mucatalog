@@ -28,6 +28,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['addprimarymenu'] = 'Adicionar menu Catálogo';
+$string['addprimarymenu_desc'] = 'Quando esta opção está ativa, após a criação da primeira secção ativa, a entrada "Catálogo" é adicionada ao menu principal para os utilizadores com permissão para navegar no catálogo.';
 $string['audience'] = 'Visível para';
 $string['audience_allusers'] = 'Todos os utilizadores';
 $string['audience_guests'] = 'Visitantes';
@@ -122,8 +124,6 @@ $string['section_update'] = 'Editar secção';
 $string['sectionitems'] = 'Elementos da secção';
 $string['sections'] = 'Secções';
 $string['sectionsearch'] = 'Pesquisar secções';
-$string['setting_addmenu'] = 'Adicionar menu Catálogo';
-$string['setting_addmenu_desc'] = 'Quando esta opção está ativa, após a criação da primeira secção ativa, a entrada "Catálogo" é adicionada ao menu principal para os utilizadores com permissão para navegar no catálogo.';
 $string['settings'] = 'Configurações do catálogo';
 $string['shortdescription'] = 'Descrição breve';
 $string['status_active'] = 'Ativo';
